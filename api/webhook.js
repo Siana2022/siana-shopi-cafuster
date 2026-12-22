@@ -64,7 +64,8 @@ try {
   return res.status(500).json({ error: e.message });
 }
   if (DEBUG) console.log(`[${ts}] Payload: ${JSON.stringify(payload, null, 2)}`);
-  else console.log(`[${ts}] Payload OK — ${payload.event_name} — ${payload.ecommerce?.value} ${payload.ecommerce?.currency} — source=${payload.order?.source} — order_count=${payload.customer?.order_count} — customer_type_co=${payload.ecommerce?.customer_type_co}`);  if (!SGTM_ENDPOINT) {
+  else console.log(`[${ts}] Payload OK — ${payload.event_name} — ${payload.ecommerce?.value} ${payload.ecommerce?.currency} — source=${payload.order?.source} — order_count=${payload.customer?.order_count} — customer_type_co=${payload.ecommerce?.customer_type_co}`);  
+  if (!SGTM_ENDPOINT) {
     return res.status(500).json({ error: 'SGTM_ENDPOINT not configured' });
   }
   const body = JSON.stringify(payload);
