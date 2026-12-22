@@ -76,7 +76,7 @@ module.exports = async function handler(req, res) {
 
   let payload;
   try {
-    payload = buildPurchasePayload(orderLike, EVENT_NAME);
+    payload = await buildPurchasePayload(orderLike, EVENT_NAME);
   } catch (e) {
     console.log(`[${ts}] Error payload: ${e.message}`);
     return res.status(500).json({ error: e.message });
